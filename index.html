@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seven Cardinal Rules</title>
+
+  <style>
+    :root{
+      --blue:#3e57a7;
+      --red:#e3312c;
+      --text:#1f1f1f;
+      --page-bg:#ececef;
+      --note-bg:#fff6dc;
+      --note-border:#e2c25f;
+
+      /* same red as logo background */
+      --logo-red:#ec2127;
+    }
+
+    *{
+      box-sizing:border-box;
+    }
+
+    html, body{
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Arial, Helvetica, sans-serif;
+      color:var(--text);
+    }
+
+    body{
+      padding:16px;
+      top:0 !important;
+    }
+
+    body.translated-ltr,
+    body.translated-rtl{
+      top:0 !important;
+    }
+
+    .page{
+      width:100%;
+      max-width:1000px;
+      margin:0 auto;
+      position:relative;
+      overflow:hidden;
+      background:#ececef;
+      box-shadow:0 4px 18px rgba(0,0,0,.08);
+      min-height:1415px;
+    }
+
+    .bottom-logo-bar{
+      position:absolute;
+      left:0;
+      right:0;
+      bottom:0;
+      z-index:1;
+      height:150px;
+      background:var(--logo-red);
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      padding:0 40px 0 0;
+      overflow:hidden;
+    }
+
+    .bottom-logo-bar img{
+      display:block;
+      width:400px;
+      max-width:none;
+      height:auto;
+      object-fit:contain;
+      margin:0;
+      padding:0;
+      border:0;
+    }
+
+    .content{
+      position:relative;
+      z-index:2;
+      padding:24px 34px 190px;
+      min-height:1415px;
+    }
+
+    .site-name{
+      text-align:center;
+      color:#0c447e;
+      font-weight:800;
+      font-size:24px;
+      margin-bottom:14px;
+    }
+
+    h1{
+      margin:0;
+      text-align:center;
+      color:#c92626;
+      font-size:66px;
+      line-height:1.06;
+      font-weight:900;
+    }
+
+    .intro{
+      text-align:center;
+      font-size:24px;
+      color:#4a4a4a;
+      margin:14px 0 26px;
+    }
+
+    .controls{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+      margin-bottom:26px;
+      position:relative;
+      z-index:3;
+    }
+
+    .panel{
+      border:1px solid #cacaca;
+      border-radius:18px;
+      background:rgba(248,248,248,.96);
+      padding:20px;
+      min-height:140px;
+      backdrop-filter:blur(1px);
+    }
+
+    .panel label,
+    .panel .label{
+      display:block;
+      font-weight:800;
+      font-size:21px;
+      margin-bottom:12px;
+      color:#111;
+    }
+
+    select{
+      width:100%;
+      height:58px;
+      border-radius:14px;
+      border:1px solid #acacac;
+      background:#fff;
+      padding:0 18px;
+      font-size:18px;
+      outline:none;
+    }
+
+    select:focus{
+      border-color:#6f92ff;
+      box-shadow:0 0 0 3px rgba(111,146,255,.14);
+    }
+
+    .note-box{
+      margin-top:14px;
+      padding:14px 16px;
+      background:var(--note-bg);
+      border:1px solid var(--note-border);
+      border-radius:14px;
+      color:#57461a;
+      font-size:15px;
+      line-height:1.45;
+    }
+
+    .rules{
+      display:grid;
+      gap:34px;
+      padding-top:6px;
+      padding-bottom:40px;
+      position:relative;
+      z-index:3;
+    }
+
+    .rule{
+      display:grid;
+      grid-template-columns:210px 1fr;
+      gap:30px;
+      align-items:start;
+      padding:0;
+    }
+
+    .rule-left{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+    }
+
+    .rule-number{
+      color:var(--blue);
+      font-weight:900;
+      font-size:34px;
+      line-height:1;
+      letter-spacing:.4px;
+      margin-bottom:16px;
+    }
+
+    .rule.rule-red .rule-number{
+      color:var(--red);
+    }
+
+    .rule-icon{
+      width:170px;
+      height:170px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    .rule-icon img{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .rule-body{
+      padding-top:2px;
+      max-width:820px;
+    }
+
+    .rule-title{
+      color:var(--blue);
+      font-weight:900;
+      font-size:38px;
+      line-height:1.1;
+      margin-bottom:10px;
+      text-transform:uppercase;
+    }
+
+    .rule.rule-red .rule-title{
+      color:var(--red);
+    }
+
+    .rule-text{
+      color:#1f1f1f;
+      font-size:24px;
+      line-height:1.5;
+      font-weight:500;
+    }
+
+    .language-status{
+      margin-top:8px;
+      min-height:16px;
+      font-size:13px;
+      color:#666;
+    }
+
+    .notranslate,
+    .notranslate *{
+      translate:no;
+    }
+
+    #google_translate_element{
+      position:absolute;
+      left:-9999px;
+      top:-9999px;
+      width:1px;
+      height:1px;
+      opacity:0;
+      overflow:hidden;
+      pointer-events:none;
+    }
+
+    .goog-logo-link,
+    .goog-te-gadget span,
+    .goog-te-banner-frame,
+    iframe.goog-te-banner-frame,
+    .skiptranslate,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd,
+    .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+    .VIpgJd-ZVi9od-l4eHX-hSRGPd,
+    .goog-tooltip,
+    .goog-text-highlight{
+      display:none !important;
+      visibility:hidden !important;
+    }
+
+    @media (max-width: 980px){
+      .content{
+        padding:20px 24px 180px;
+        min-height:1200px;
+      }
+
+      .controls{
+        grid-template-columns:1fr;
+      }
+
+      h1{
+        font-size:50px;
+      }
+
+      .intro{
+        font-size:20px;
+      }
+
+      .rules{
+        gap:24px;
+        padding-bottom:30px;
+      }
+
+      .rule{
+        grid-template-columns:180px 1fr;
+        gap:22px;
+      }
+
+      .rule-number{
+        font-size:28px;
+      }
+
+      .rule-icon{
+        width:140px;
+        height:140px;
+      }
+
+      .rule-title{
+        font-size:30px;
+      }
+
+      .rule-text{
+        font-size:20px;
+      }
+
+      .bottom-logo-bar{
+        height:135px;
+        padding-right:28px;
+      }
+
+      .bottom-logo-bar img{
+        width:320px;
+      }
+    }
+
+    @media (max-width: 640px){
+      body{
+        padding:8px;
+      }
+
+      .page{
+        min-height:980px;
+      }
+
+      .content{
+        padding:16px 14px 150px;
+        min-height:980px;
+      }
+
+      .site-name{
+        font-size:18px;
+      }
+
+      h1{
+        font-size:36px;
+      }
+
+      .intro{
+        font-size:17px;
+        margin-bottom:18px;
+      }
+
+      .panel{
+        padding:16px;
+        min-height:auto;
+        border-radius:16px;
+      }
+
+      .panel label,
+      .panel .label{
+        font-size:18px;
+      }
+
+      select{
+        height:52px;
+        font-size:16px;
+      }
+
+      .rules{
+        gap:22px;
+        padding-bottom:20px;
+      }
+
+      .rule{
+        grid-template-columns:1fr;
+        gap:12px;
+      }
+
+      .rule-left{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+      }
+
+      .rule-number{
+        margin-bottom:0;
+        font-size:22px;
+      }
+
+      .rule-icon{
+        width:130px;
+        height:130px;
+      }
+
+      .rule-title{
+        font-size:24px;
+      }
+
+      .rule-text{
+        font-size:18px;
+      }
+
+      .bottom-logo-bar{
+        height:110px;
+        padding-right:16px;
+      }
+
+      .bottom-logo-bar img{
+        width:220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="bottom-logo-bar" aria-hidden="true">
+      <img src="Media/logo.png" alt="INSEE Cement logo">
+    </div>
+
+    <div class="content">
+      <div class="site-name" id="siteName">Aruwaakaru Limestone Quarry</div>
+      <h1 id="title">Seven Cardinal Rules</h1>
+      <div class="intro" id="intro">Please follow these safety rules during your site visit.</div>
+
+      <div class="controls">
+        <div class="panel notranslate" translate="no">
+          <label for="language">Select Language:</label>
+          <select id="language" class="notranslate" translate="no">
+            <option value="en">English</option>
+            <option value="si">Sinhala</option>
+            <option value="ta">Tamil</option>
+          </select>
+        </div>
+
+        <div class="panel notranslate" translate="no">
+          <div class="label">Other Languages:</div>
+          <select id="otherLanguage" class="notranslate" translate="no">
+            <option value="">-- Select another language --</option>
+          </select>
+          <div class="language-status notranslate" id="translateStatus" translate="no"></div>
+          <div class="note-box notranslate" translate="no">
+            English, Sinhala and Tamil follow the poster content. Other languages are provided through Google Translate for visitor convenience.
+          </div>
+        </div>
+      </div>
+
+      <div class="rules" id="rulesContainer"></div>
+      <div id="google_translate_element"></div>
+    </div>
+  </div>
+
+  <script>
+    const FIXED_TAB_TITLE = "Seven Cardinal Rules";
+    const RULE_IMAGE_FOLDER = "Media/Seven Cardinal Rules/";
+
+    const ruleImageMap = {
+      fitness: "fitness for work",
+      isolation: "isolation",
+      noalcohol: "no alcohol",
+      permit: "permit to work",
+      ppe: "PPE",
+      report: "Reporting Culture",
+      safety: "safety provisions"
+    };
+
+    const data = {
+      siteName: {
+        en: "Aruwaakaru Limestone Quarry",
+        si: "අරුවාක්කාරු හුණුගල් ගල්වල",
+        ta: "அருவாக்காறு சுண்ணாம்பு கல் சுரங்கம்"
+      },
+      title: {
+        en: "Seven Cardinal Rules",
+        si: "මූලික සුරක්ෂිතතා නීති 7",
+        ta: "ஏழு முக்கிய பாதுகாப்பு விதிகள்"
+      },
+      intro: {
+        en: "Please follow these safety rules during your site visit.",
+        si: "කරුණාකර ඔබගේ ස්ථානීය සංචාරය අතරතුර මෙම ආරක්ෂක නීති අනුගමනය කරන්න.",
+        ta: "தளப் பார்வையின் போது இந்த பாதுகாப்பு விதிகளைப் பின்பற்றவும்."
+      },
+      rules: [
+        {
+          key: "fitness",
+          red: false,
+          id: { en: "RULE 01", si: "නියමය 01", ta: "விதி 01" },
+          title: { en: "FITNESS TO WORK", si: "වැඩට සුදුසු ශාරීරික තත්ත්වය", ta: "வேலைத் தகுதி" },
+          text: {
+            en: "All personnel are responsible for ensuring that they are fit for work.",
+            si: "සියලුම පුද්ගලයින් තමන් වැඩට සුදුසු ශාරීරික සහ මානසික තත්ත්වයේ සිටින බව සහතික කිරීමට වගකිව යුතුය.",
+            ta: "அனைத்து பணியாளர்களும் தாங்கள் வேலைக்கு தகுதியானவர்களாக இருப்பதை உறுதி செய்வதற்கு பொறுப்பானவர்கள்."
+          }
+        },
+        {
+          key: "permit",
+          red: false,
+          id: { en: "RULE 02", si: "නියමය 02", ta: "விதி 02" },
+          title: { en: "PERMIT TO WORK", si: "වැඩ කිරීමට අවසර", ta: "வேலை அனுமதி" },
+          text: {
+            en: "Any work permit required under site rules must be obtained, completed and properly authorized before work commences.",
+            si: "අඩවි නීති අනුව අවශ්‍ය වන ඕනෑම වැඩ අවසර පත්‍රයක් වැඩ ආරම්භයට පෙර ලබාගෙන, සම්පූර්ණ කර, නිසි ලෙස අනුමත කර තිබිය යුතුය.",
+            ta: "தள விதிகளின்படி தேவையான எந்த வேலை அனுமதியும் வேலை தொடங்கும் முன் பெறப்பட்டு, பூர்த்தி செய்யப்பட்டு, முறையாக அங்கீகரிக்கப்பட வேண்டும்."
+          }
+        },
+        {
+          key: "ppe",
+          red: false,
+          id: { en: "RULE 03", si: "නියමය 03", ta: "விதி 03" },
+          title: { en: "PERSONAL PROTECTIVE EQUIPMENT", si: "පුද්ගලික ආරක්ෂණ උපකරණ", ta: "தனிப்பட்ட பாதுகாப்பு உபகரணங்கள்" },
+          text: {
+            en: "Adhere to Personal Protective Equipment (PPE) rules applicable to a given task at all times.",
+            si: "අදාළ කාර්යය සඳහා අවශ්‍ය පුද්ගලික ආරක්ෂණ උපකරණ (PPE) නීති සෑම විටම අනුගමනය කරන්න.",
+            ta: "கொடுக்கப்பட்ட பணிக்குப் பொருந்தும் தனிப்பட்ட பாதுகாப்பு உபகரணங்கள் (PPE) விதிகளை எப்போதும் கடைபிடிக்கவும்."
+          }
+        },
+        {
+          key: "isolation",
+          red: false,
+          id: { en: "RULE 04", si: "නියමය 04", ta: "விதி 04" },
+          title: { en: "ISOLATION & LOCK OUT", si: "වෙන් කිරීම සහ අගුළු දැමීම", ta: "தனிமைப்படுத்தல் மற்றும் முடக்கம்" },
+          text: {
+            en: "Always follow Isolation and Lock Out procedures.",
+            si: "වෙන් කිරීම සහ අගුළු දැමීමේ ක්‍රියා පටිපාටි සෑම විටම අනුගමනය කරන්න.",
+            ta: "தனிமைப்படுத்தல் மற்றும் முடக்கம் நடைமுறைகளை எப்போதும் பின்பற்றவும்."
+          }
+        },
+        {
+          key: "report",
+          red: false,
+          id: { en: "RULE 05", si: "නියමය 05", ta: "விதி 05" },
+          title: { en: "REPORTING CULTURE", si: "වාර්තා කිරීමේ සංස්කෘතිය", ta: "அறிக்கையிடும் பண்பாடு" },
+          text: {
+            en: "Report all injuries and incidents.",
+            si: "සියලුම තුවාල සහ සිදුවීම් වාර්තා කරන්න.",
+            ta: "அனைத்து காயங்களையும் சம்பவங்களையும் அறிவிக்கவும்."
+          }
+        },
+        {
+          key: "safety",
+          red: true,
+          id: { en: "RULE 06", si: "නියමය 06", ta: "விதி 06" },
+          title: { en: "SAFETY PROVISIONS", si: "සුරක්ෂිතතා ප්‍රතිපාදන", ta: "பாதுகாப்பு ஏற்பாடுகள்" },
+          text: {
+            en: "Do not override or interfere with any safety provision or allow anyone else to override or interfere with them.",
+            si: "කිසිදු ආරක්ෂක ප්‍රතිපාදනයක් අක්‍රීය නොකරන්න, බාධා නොකරන්න, සහ වෙනත් අයෙකුට එසේ කිරීමට ඉඩ නොදෙන්න.",
+            ta: "எந்த பாதுகாப்பு ஏற்பாடுகளையும் மீறவோ தலையிடவோ கூடாது; மற்றவர்களும் அவ்வாறு செய்ய அனுமதிக்கக் கூடாது."
+          }
+        },
+        {
+          key: "noalcohol",
+          red: true,
+          id: { en: "RULE 07", si: "නියමය 07", ta: "விதி 07" },
+          title: { en: "NO ALCOHOL OR DRUGS", si: "මත්පැන් හෝ මත්ද්‍රව්‍ය නොමැතිව", ta: "மது பானம் அல்லது போதைப்பொருள் இல்லை" },
+          text: {
+            en: "Do not work if under the influence of alcohol or drugs.",
+            si: "මත්පැන් හෝ මත්ද්‍රව්‍ය බලපෑම යටතේ සිටින්නේ නම් වැඩ නොකරන්න.",
+            ta: "மதுபானம் அல்லது போதைப்பொருள் தாக்கத்தின் கீழ் இருந்தால் வேலை செய்யாதீர்கள்."
+          }
+        }
+      ]
+    };
+
+    const posterLanguages = new Set(["en", "si", "ta"]);
+
+    const siteNameEl = document.getElementById("siteName");
+    const titleEl = document.getElementById("title");
+    const introEl = document.getElementById("intro");
+    const languageEl = document.getElementById("language");
+    const otherLanguageEl = document.getElementById("otherLanguage");
+    const rulesContainer = document.getElementById("rulesContainer");
+    const translateStatusEl = document.getElementById("translateStatus");
+
+    function keepTabTitleFixed() {
+      document.title = FIXED_TAB_TITLE;
+      const titleTag = document.querySelector("title");
+      if (!titleTag) return;
+
+      const observer = new MutationObserver(() => {
+        if (document.title !== FIXED_TAB_TITLE) {
+          document.title = FIXED_TAB_TITLE;
+        }
+        if (titleTag.textContent !== FIXED_TAB_TITLE) {
+          titleTag.textContent = FIXED_TAB_TITLE;
+        }
+      });
+
+      observer.observe(titleTag, {
+        childList: true,
+        characterData: true,
+        subtree: true
+      });
+    }
+
+    function buildRuleImage(ruleKey, altText) {
+      const fileName = ruleImageMap[ruleKey];
+      return `<img src="${RULE_IMAGE_FOLDER}${fileName}.png" alt="${altText}">`;
+    }
+
+    function renderPosterLanguage(lang) {
+      siteNameEl.textContent = data.siteName[lang];
+      titleEl.textContent = data.title[lang];
+      introEl.textContent = data.intro[lang];
+
+      rulesContainer.innerHTML = data.rules.map(rule => `
+        <div class="rule ${rule.red ? 'rule-red' : ''}">
+          <div class="rule-left">
+            <div class="rule-number">${rule.id[lang]}</div>
+            <div class="rule-icon">
+              ${buildRuleImage(rule.key, rule.title[lang])}
+            </div>
+          </div>
+          <div class="rule-body">
+            <div class="rule-title">${rule.title[lang]}</div>
+            <div class="rule-text">${rule.text[lang]}</div>
+          </div>
+        </div>
+      `).join("");
+
+      document.documentElement.lang = lang;
+      translateStatusEl.textContent = "";
+      document.title = FIXED_TAB_TITLE;
+    }
+
+    function hideGoogleBanner() {
+      document.body.style.top = "0px";
+      document.body.classList.remove("translated-ltr", "translated-rtl");
+      const banner = document.querySelector(".goog-te-banner-frame");
+      if (banner) banner.style.display = "none";
+      const skip = document.querySelector("body > .skiptranslate");
+      if (skip) skip.style.display = "none";
+    }
+
+    function setGoogTransCookie(targetLang) {
+      const value = `/en/${targetLang}`;
+      document.cookie = `googtrans=${value}; path=/`;
+      document.cookie = `googtrans=${value}; path=/; domain=${location.hostname}`;
+    }
+
+    function clearGoogTransCookie() {
+      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/";
+      document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${location.hostname}`;
+    }
+
+    function getGoogleCombo() {
+      return document.querySelector(".goog-te-combo");
+    }
+
+    function populateOtherLanguagesFromGoogle() {
+      const combo = getGoogleCombo();
+      if (!combo || combo.options.length <= 1) return false;
+
+      const currentValue = otherLanguageEl.value;
+      otherLanguageEl.innerHTML = '<option value="">-- Select another language --</option>';
+
+      Array.from(combo.options)
+        .filter(opt => opt.value && !posterLanguages.has(opt.value))
+        .sort((a, b) => a.text.localeCompare(b.text))
+        .forEach(opt => {
+          const option = document.createElement("option");
+          option.value = opt.value;
+          option.textContent = opt.text;
+          option.setAttribute("translate", "no");
+          option.className = "notranslate";
+          otherLanguageEl.appendChild(option);
+        });
+
+      if (currentValue && Array.from(otherLanguageEl.options).some(o => o.value === currentValue)) {
+        otherLanguageEl.value = currentValue;
+      }
+
+      return true;
+    }
+
+    function waitForGoogleLanguages() {
+      let tries = 0;
+      const timer = setInterval(() => {
+        tries += 1;
+
+        if (populateOtherLanguagesFromGoogle()) {
+          clearInterval(timer);
+          translateStatusEl.textContent = "";
+        }
+
+        if (tries > 80) {
+          clearInterval(timer);
+          otherLanguageEl.innerHTML = '<option value="">Google Translate could not load languages</option>';
+          translateStatusEl.textContent = "Check internet connection and Google Translate access.";
+        }
+      }, 300);
+    }
+
+    function resetToPosterLanguage(lang) {
+      clearGoogTransCookie();
+
+      const combo = getGoogleCombo();
+      if (combo) {
+        combo.value = "";
+        combo.dispatchEvent(new Event("change"));
+      }
+
+      otherLanguageEl.value = "";
+      hideGoogleBanner();
+      renderPosterLanguage(lang);
+      document.title = FIXED_TAB_TITLE;
+    }
+
+    function applyGoogleTranslation(langCode) {
+      const combo = getGoogleCombo();
+
+      if (!combo) {
+        translateStatusEl.textContent = "Google Translate is still loading...";
+        return;
+      }
+
+      setGoogTransCookie(langCode);
+      combo.value = langCode;
+      combo.dispatchEvent(new Event("change"));
+      hideGoogleBanner();
+      translateStatusEl.textContent = "";
+      document.title = FIXED_TAB_TITLE;
+
+      setTimeout(() => {
+        populateOtherLanguagesFromGoogle();
+        otherLanguageEl.value = langCode;
+        hideGoogleBanner();
+        document.title = FIXED_TAB_TITLE;
+      }, 700);
+    }
+
+    languageEl.addEventListener("change", () => {
+      resetToPosterLanguage(languageEl.value);
+    });
+
+    otherLanguageEl.addEventListener("change", () => {
+      const selectedCode = otherLanguageEl.value;
+      if (!selectedCode) {
+        resetToPosterLanguage(languageEl.value);
+        return;
+      }
+      applyGoogleTranslation(selectedCode);
+    });
+
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement(
+        {
+          pageLanguage: "en",
+          autoDisplay: false,
+          multilanguagePage: true
+        },
+        "google_translate_element"
+      );
+
+      waitForGoogleLanguages();
+    }
+
+    window.googleTranslateElementInit = googleTranslateElementInit;
+
+    keepTabTitleFixed();
+    languageEl.value = "en";
+    renderPosterLanguage("en");
+    hideGoogleBanner();
+  </script>
+
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
